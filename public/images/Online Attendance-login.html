@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<!-- saved from url=(0027)http://localhost:5173/Login -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="./Online Attendance-login_files/client"></script>
+
+    
+    <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Attendance </title>
+  <style type="text/css" data-vite-dev-id="D:/Attendence-project/src/index.css"></style><style type="text/css" data-vite-dev-id="D:/Attendence-project/src/components/department.css">*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.department-body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(120deg, #84fab0, #8fd3f4);
+    color: #333;
+    animation: fadeIn 1.5s ease-in-out;
+    height: 100vh;
+}
+
+.department-body h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    animation: slideIn 1s ease-out;
+}
+
+.department-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideUp 1.5s ease-in-out;
+}
+
+.department-body th,
+.department-body td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.department-body th {
+    background: linear-gradient(120deg, #007bff, #0056b3);
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.department-body tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.department-body tr:hover {
+    background: #e3f2fd;
+    transform: scale(1.03);
+    transition: all 0.3s ease-in-out;
+}
+
+.department-body td ,
+.department-body a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.department-body td a:hover {
+    color: #007bff;
+    font-weight: bold;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Attendence-project/src/components/list.css">
+.list-body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #84fab0, #8fd3f4);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    animation: fadeIn 1s ease-in;
+}
+
+.list-body h1 {
+    color: #ffffff;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.list-body #date-time {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.list-body .form-container {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.list-body table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideIn 1s ease-out;
+}
+
+.list-body thead {
+    background: #007bff;
+    color: #ffffff;
+}
+
+.list-body th,
+.list-body td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.list-body th {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.list-body td {
+    font-size: 13px;
+}
+
+.list-body tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.list-body tbody tr:hover {
+    background: #e3f2fd;
+    transform: scale(1.02);
+    transition: all 0.2s ease-in-out;
+}
+
+.list-body .radio-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.list-body .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.list-body input[type="radio"] {
+    accent-color: #007bff;
+    transform: scale(1.2);
+}
+
+.list-body button {
+    padding: 10px 20px;
+    background: linear-gradient(120deg, #007bff, #0056b3);
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 600;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.list-body button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .list-body th, 
+    .list-body td {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .list-body button {
+        font-size: 12px;
+        padding: 8px 16px;
+    }
+
+    .list-body .radio-container {
+        gap: 5px;
+    }
+
+    .list-body .radio-item {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .list-body table {
+        font-size: 12px;
+    }
+
+    .list-body th,
+    .list-body td {
+        padding: 5px;
+    }
+
+    .list-body #date-time {
+        font-size: 16px;
+    }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Attendence-project/src/components/login.css">/* Body with animated gradient & subtle glow */
+.login-body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #4a00e0, #8e2de2);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Heading animation */
+.heading-container {
+    margin-bottom: 30px;
+    animation: slideIn 1s ease-in-out;
+}
+.heading-container h1 {
+    font-size: 38px;
+    font-weight: bold;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    margin: 0;
+    letter-spacing: 1.2px;
+}
+.heading-container h2 {
+    font-size: 18px;
+    margin-top: 10px;
+    font-weight: 300;
+    color: #f0f0f0;
+}
+
+/* Glass container */
+.login-container {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 35px 45px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 420px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Floating label input fields */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px 12px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* Better placeholder text color */
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Floating label styling */
+.input-group label {
+    position: absolute;
+    left: 12px;
+    top: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.3s ease all;
+}
+
+/* Floating label animation */
+.input-group input:focus,
+.input-group select:focus {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #ff9a8b;
+    box-shadow: 0 0 12px rgba(255, 154, 139, 0.8);
+}
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group select:focus + label,
+.input-group select:not([value=""]) + label {
+    top: -8px;
+    left: 8px;
+    font-size: 13px;
+    color: #ffecd2;
+    background: linear-gradient(135deg, rgba(255,154,139,0.95), rgba(255,213,145,0.95));
+    padding: 0 6px;
+    border-radius: 4px;
+}
+
+/* Style dropdown options */
+.input-group select option {
+    background-color: #1e3c72;
+    color: #ffffff;
+    padding: 10px;
+}
+.input-group select option:hover {
+    background-color: #ff9a8b;
+    color: #000;
+}
+
+/* Gradient button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #ff9a8b, #ff6a88, #ff99ac);
+    background-size: 200% auto;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.4s ease-in-out;
+}
+button:hover {
+    background-position: right center;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 154, 139, 0.6);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+</style><style type="text/css" data-vite-dev-id="D:/Attendence-project/src/components/period.css">/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+.period-body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #2c3e50, #3498db);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* Heading Styling */
+.period-body h1 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+/* Table Styling */
+.period-body table {
+    width: 80%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    background-color: #fff;
+    color: #2c3e50;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.period-body th,
+.period-body td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #2c3e50;
+  
+}
+
+.period-body th {
+    background-color: #3498db;
+    color: #fff;
+    font-size: 1.2em;
+}
+
+.period-body tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.period-body tr:nth-child(odd) {
+    background-color: #fff;
+}
+
+.period-body tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.period-body td {
+    font-size: 1em;
+}
+
+.period-body a {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: bold;
+}
+
+.period-body a:hover {
+    color: #2c3e50;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .period-body table {
+        width: 100%;
+    }
+
+    .period-body h1 {
+        font-size: 2em;
+    }
+}</style></head>
+  <body>
+    <div id="root"><div class="login-body"><div class="heading-container"><h1>Computer Technology</h1><h2>Welcome to the Staff Portal</h2></div><div class="login-container"><form><div class="input-group"><select id="staff-name" name="staff-name" required=""><option value="" disabled="" hidden="" selected=""></option><option value="Staff1">Staff1</option><option value="Staff2">Staff2</option><option value="Staff3">Staff3</option><option value="Staff4">Staff4</option></select><label for="staff-name">Staff Name</label></div><div class="input-group"><input id="password" required="" placeholder=" " type="password" name="password"><label for="password">Password</label></div><button type="submit">Login</button></form></div></div></div>
+    <script type="module" src="./Online Attendance-login_files/main.jsx"></script>
+  
+
+</body></html>

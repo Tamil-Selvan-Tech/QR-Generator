@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand+Pre:wght@600&family=Italiana&family=Martel+Sans:wght@200;300;400;600;700;800;900&family=Poppins:ital,wght@0,100;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Style+Script&family=Young+Serif&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Rubik",sans-serif;
+   
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4a62e9, #ff6ec4);
+    color: #fff;
+}
+
+
+.container {
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.15); 
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px); 
+    margin-top: 10px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); 
+}
+
+h2{
+    font-family: "italiana",sans-serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+
+#output{
+    height: 25px;
+    width:220px;
+    outline: none;
+    /* background-color: black;
+    color: white; */
+    font-size: 15px;
+    border-radius: 5px;
+    outline: none;
+    border: none;
+    padding-left: 5px;
+
+}
+
+#length{
+    width: 150px;
+    height: 25px;
+    outline: none;
+    font-size: 15px;
+    border-radius: 5px;
+    outline: none;
+    border: none;
+    padding-left: 5px;
+   
+}
+
+#btnCopy{
+   width: 60px;
+   background-color: black;
+   color: yellow;
+   border: none;
+   outline: none;
+   border-radius: 5px;
+   font-size: 15px;
+   cursor: pointer;
+}
+.generate{
+    width: 300px;
+    height: 35px;
+    font-size: 20px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    background-color: rgb(214, 214, 28);
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+input{
+    cursor: pointer;
+}
+
+.form-group{
+    display: flex;
+    margin: 20px 5px;
+    gap: 10px;
+}
+
+.generate:hover{
+    background: yellow;
+
+}
